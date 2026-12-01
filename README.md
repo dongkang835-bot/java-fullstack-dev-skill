@@ -79,6 +79,7 @@ Java 概念只解释本次改动需要的部分；不要把别的项目规范套
 | 收到需求或 Bug 后直接开工 | [first-task.md](java-fullstack-dev/references/first-task.md) |
 | 按阶段填写技术方案、开发与 CR Prompt | [prompt-playbook.md](java-fullstack-dev/references/prompt-playbook.md) |
 | 新手交付可评审的资深工程质量 | [senior-delivery.md](java-fullstack-dev/references/senior-delivery.md) |
+| 从零创建项目并按里程碑验收 | [greenfield.md](java-fullstack-dev/references/greenfield.md) |
 | 新电脑、克隆、JDK/Node/构建工具安装 | [day-one.md](java-project-onboarding/references/day-one.md) |
 | 确认项目版本后的 macOS/Windows 安装步骤 | [install-recipes.md](java-project-onboarding/references/install-recipes.md) |
 | 仓库架构、数据库与中间件盘点 | [architecture-intake.md](java-project-onboarding/references/architecture-intake.md) |

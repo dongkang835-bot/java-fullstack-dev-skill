@@ -41,6 +41,7 @@ description: 帮助没有开发基础的纯小白借助 AI 完成 Java 全栈需
 ## 按需阅读
 
 - 收到首个需求或 Bug：读 [直接开工流程](references/first-task.md)。
+- 项目从零新建（没有现成仓库可读）：读 [绿地 0-1 方法](references/greenfield.md)——版本核实、骨架最小闭环与里程碑验收驱动。
 - 需要可直接填写和执行的技术方案、前后端开发、自测或 CR 提示词：读 [分阶段 Prompt](references/prompt-playbook.md)，按当前任务选一段并填真实项目证据。
 - 需要把需求做到可评审的资深工程质量，或使用者不熟悉 Java 后端：读 [资深质量闭环](references/senior-delivery.md)。
 - 不确定请求进入哪个服务、SQL 或外部调用：读 [调用链实操](references/code-tracing.md)。

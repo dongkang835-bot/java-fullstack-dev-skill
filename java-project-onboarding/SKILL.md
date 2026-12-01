@@ -9,7 +9,7 @@ description: 新入职拿到电脑和 Java 全栈仓库时，协助检查开发�
 
 ## 执行顺序
 
-1. **电脑与权限**：识别 OS/架构、现有工具、公司提供的 VPN/代理/证书、Git 主机访问和 IDE。可运行 `python3 scripts/workstation_doctor.py [--project <目录>]` 生成只读盘点；输出是私有材料。缺 Python 时用[手工检查](references/day-one.md)。不读取或打印密钥值。
+1. **电脑与权限**：识别 OS/架构、现有工具、公司提供的 VPN/代理/证书、Git 主机访问和 IDE。可运行 `python3 scripts/workstation_doctor.py [--project <目录>]` 生成只读盘点；输出是私有材料。缺 Python 时用[手工检查](references/day-one.md)（含 Windows 等价命令清单）。不读取或打印密钥值。
 2. **取代码**：确认团队给的仓库、目标分支和克隆方式；查 `.gitmodules`/Git LFS/多仓关系。用项目固定的子模块提交，不擅自更新到远端最新。核对每个实际仓库的 HEAD 与工作区状态。
 3. **适配安装**：从 POM/Gradle、Wrapper、CI、Node 版本文件和锁文件确定版本，再按[安装与验证操作页](references/install-recipes.md)安装。Maven/Gradle 有 Wrapper 时优先使用；数据库、Redis、MQ、配置中心和容器只安装当前任务确需的部分。安装源与凭据遵循公司渠道。
 4. **最小启动**：先验证构建，再启动一个目标服务和需要的前端；确认依赖指向、健康检查、只读请求与页面到接口的一次调用。编译成功、进程存活和业务可用分别记录。

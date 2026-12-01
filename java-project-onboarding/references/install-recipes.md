@@ -2,6 +2,10 @@
 
 先跑 `workstation_doctor.py --project <仓库目录>`，读取 CI、README、POM/Gradle 和前端版本文件，写下**项目要求的具体版本、发行版、安装来源和实际缺项**。下面给安装动作与验证方法，不指定“所有新项目通用”的 JDK/Node 版本。公司软件中心或内部镜像优先；未经核实不要改全局镜像、代理和证书设置。
 
+## 下载渠道与降级顺序
+
+按“公司软件中心/内部镜像 → 官方源 → 公共镜像站”取包；个人机没有公司渠道时从官方源开始，**先用小文件确认速度再拉大包**。包管理器（winget 等）默认走国外源，大包慢是常态不是故障：速度持续过低就换渠道重下，不死等、不改全局代理与证书。公共镜像（各开源/高校镜像站）按发行名查索引页获取当期文件名；镜像 URL 会过期，只记进当次环境记录，不写进长期文档，换渠道后核对文件大小或哈希与官方发布一致。
+
 ## Git 与仓库访问
 
 1. 公司电脑没有 Git 时，从公司软件中心或 [Git 官方安装入口](https://git-scm.com/downloads)选择与 OS/CPU 对应的安装包。安装后新开终端验证 `git --version`。
@@ -34,6 +38,21 @@ export JAVA_HOME="$(/usr/libexec/java_home -v 17)"
 2. 新开 PowerShell，执行 `java -version`、`javac -version`、`where.exe java`。在 IDE 的 Project SDK 与构建器设置中选同一个 JDK。若终端和 IDE 不同，检查 `JAVA_HOME`、Path 顺序与 IDE Run Configuration。
 3. 项目有 Maven/Gradle Wrapper 时从仓库根目录运行 `./mvnw.cmd -v` 或 `./gradlew.bat --version`；先确认脚本确实存在。不要仅因系统没有 `mvn`/`gradle` 就重复安装。
 
+### Windows：静默安装与单次提权
+
+多个需要管理员权限的动作（多个 MSI、服务注册）合并进一个提权脚本一次执行，减少 UAC 打断和“装一半”状态：
+
+```powershell
+# setup1.ps1 —— 一次 UAC 完成全部（示例骨架：两个 MSI + 一个服务注册）
+Start-Transcript -Path '<日志路径>' -Force
+Start-Process msiexec.exe -ArgumentList '/i','<jdk.msi>','ADDLOCAL=FeatureMain,FeatureEnvironment,FeatureJarFileRunWith,FeatureJavaHome','/qn','/norestart' -Wait
+Start-Process msiexec.exe -ArgumentList '/i','<node.msi>','/qn','/norestart' -Wait
+# & '<mysqld.exe>' --install <服务名> --defaults-file=<ini 路径>   # 数据库 zip 安装的服务注册示例
+Stop-Transcript
+```
+
+普通终端里 `Start-Process powershell -Verb RunAs -Wait -File setup1.ps1` 触发并等待。MSI 的 ADDLOCAL 特性名以发行方文档为准（Temurin 的 `FeatureJavaHome` 会改写系统 JAVA_HOME，多版本共存时正需要）。注意：Git Bash 里内联 PowerShell 命令时 `$_` 会被 bash 先展开导致语法错误，错误信息用固定字符串。
+
 ## Node 与前端包管理器
 
 1. 先看 `.nvmrc`、`.node-version`、`package.json` 的 `engines`/`packageManager` 和锁文件，再从公司渠道或 [Node 官方下载](https://nodejs.org/en/download/)安装对应版本。多项目需要不同版本时用团队认可的版本管理器，不修改项目锁文件去适配本机。
@@ -43,6 +62,7 @@ export JAVA_HOME="$(/usr/libexec/java_home -v 17)"
 ## Maven、Gradle、IDE
 
 - 有 `mvnw` / `gradlew` 时优先用它们；其配置固定构建工具版本，参考 [Maven Wrapper](https://maven.apache.org/tools/wrapper/) 和 [Gradle Wrapper](https://docs.gradle.org/current/userguide/gradle_wrapper.html)。缺 Wrapper 才安装团队指定版本的 Maven/Gradle。
+- 生成 wrapper（`mvn wrapper:wrapper`）会**继承全局 `settings.xml` 的 mirror 配置**：个人机上常见旧公司 Nexus 死地址被写进 `distributionUrl`。生成后必查 `.mvn/wrapper/maven-wrapper.properties`，不可达就换成当前环境可用的镜像源。
 - Maven 私服通常通过团队提供的 `settings.xml`、代理或登录流程接入；只记录文件位置与获取方式，不复制凭据。构建报依赖下载失败时先看认证、证书、镜像与 JDK，不盲目删除整个本地缓存。
 - Lombok、MapStruct 或其他注解处理器存在时，核对 IDE annotation processing 与命令行构建结果。IDE 红线与命令行构建结果不一致时先比 JDK 和插件配置。
 

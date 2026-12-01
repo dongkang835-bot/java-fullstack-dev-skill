@@ -70,5 +70,16 @@ Gradle 项目使用仓库 Wrapper 的相应任务。然后按团队文档启动�
 | 接口 401/403 | 登录态、后端权限、数据权限；前端按钮状态不能证明接口授权 |
 | 接口有数据但页面空白 | 响应契约、分页字段、代理地址、浏览器网络请求、时区 |
 | 测试偶发失败 | 共享数据、时序、并发、测试隔离、外部依赖 |
+| 命令找不到但刚装过 | 进程启动时间 vs 安装时间 | PATH 是进程启动时的快照，MSI 装完后已开的终端/IDE（含内置终端）不会自动刷新；整个退出对应程序重开，或按注册表当前值重建该会话 PATH |
+| PowerShell 报“禁止运行脚本” | `Get-ExecutionPolicy -List` | npm/pnpm 解析到 `.ps1` 被默认执行策略挡住，症状像未安装；用户级修复 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`，cmd/Git Bash 不受影响 |
+| 后端重启后所有请求 401 | token 存储位置 | 内存态登录凭据（如 Sa-Token 默认）随进程消失，属**预期行为**而非故障：让用户重新登录；确需跨重启再考虑持久化会话 |
+| mvn/gradle repackage 报 Unable to rename jar | 是否有 `java -jar` 进程仍在运行 | Windows 下运行中的 jar 被文件锁锁住：先停服务再构建，否则旧包被当成新包验收（判断构建结果别接管道，`mvn ... \| grep` 的退出码来自末位命令） |
+| 前端 dev server 探测 127.0.0.1 被拒 | 实际监听地址（netstat） | 新版 Vite 可能只绑 IPv6 回环 `[::1]`：用 `localhost` 访问再下结论，别急着判"没启动" |
+| 接口返回容器原生 HTML 错误页而非统一 JSON | 错误页形态 | 请求没进应用层（非法 header 名、请求体编码损坏等）：先复查客户端脚本，再怀疑后端代码 |
+
+## 常见误报：像故障，其实是版本行为
+
+- `java --version`/`javac --version` 在 JDK 8 上报 "Could not create the Java Virtual Machine" 或“无效的标记”——JDK 8 只认单横线 `-version`，**不是安装损坏**，先用 `-version` 复核再下结论。
+- 判“装坏了”之前给一条可证伪验证：换官方支持的参数重跑，或用绝对路径执行二进制；两条证据都失败才按损坏处理。
 
 修好后更新**目标项目私有**的项目画像，写明证据和日期。不要把公司环境地址写进这个公开 Skill。

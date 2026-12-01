@@ -25,6 +25,17 @@ docker --version
 
 命令不存在就记“未安装”，不需要因此立即装 Docker 或本地数据库。`workstation_doctor.py` 会批量给出这类结果，且不会检查网络连通性或凭据值。
 
+缺 Python 或脚本无法运行时，用等价只读清单手工盘点（结果同样只留私有位置）：
+
+```sh
+# 存在性（Windows 用 where.exe，类 Unix 用 which）
+where.exe git java javac mvn gradle node npm pnpm yarn docker
+# 版本（注意：java/javac 用 -version 才是全版本通用写法）
+git --version && java -version && javac -version && node --version && npm --version
+# Windows 系统级环境变量（当前会话可能还是旧快照）
+powershell -NoProfile -Command "[Environment]::GetEnvironmentVariable('Path','Machine')"
+```
+
 ## B. 拉取并固定代码基线
 
 ```sh
@@ -50,6 +61,14 @@ git submodule status --recursive
 | 数据库/Redis/MQ | README、容器编排、配置模板、服务依赖 | 先确认使用本地实例、远端开发实例还是 Mock；不要根据依赖名就安装或启动写数据的服务 |
 
 JDK 下载渠道由团队决定，可用 [Dev.java 入门](https://dev.java/learn/getting-started/) 与 [Eclipse Temurin 安装页](https://adoptium.net/installation)核对安装方式。不要把本机同时存在多个 JDK 当作失败；关键是终端、构建器和 IDE 对当前项目使用同一目标版本。
+
+### 本机遗留资产（安装前三查）
+
+用过几年的个人机常有遗留：旧版本数据库/服务（里面可能有真实数据）、旧 JDK/运行时、多套旧 IDE、历史残留的空目录。安装前做三件只读检查：列服务与端口占用、列已装版本目录、看旧服务的数据目录里有没有业务库。然后按三原则处理：
+
+- **遗留不动**：不卸载、不停服、不改旧配置；旧服务里的数据与本次任务无关，不是可清理对象
+- **新装走新端口/新目录**：与旧版共存（如旧库占 3306，新库用 3307），差异写进环境记录
+- **空壳目录先验证再判断**：目录名带版本号不代表里面有东西，确认 bin/配置齐全才算可复用
 
 ## D. 配置、构建、运行
 
