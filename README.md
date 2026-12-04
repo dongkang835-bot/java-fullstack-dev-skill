@@ -70,6 +70,12 @@ Java 概念只解释本次改动需要的部分；不要把别的项目规范套
 
 **准备发 PR：**让 AI 以当前 diff 和需求验收为依据做一次评审，重点检查后端数据权限、事务、并发、跨服务契约和测试缺口；只报告有源码证据的问题。
 
+**和资深开发在飞书语音/视频中讨论 Java：**如果当前飞书会议有可访问的会中转写，可以让 AI 读取最新讨论并给出简短、可直接说出的回应；会后可凭会议或妙记链接读取逐字稿，梳理技术分歧与下一步。使用[飞书技术交流应对](java-fullstack-dev/references/feishu-tech-conversation.md)；它依赖当前环境的飞书访问与转写能力，不会自动持续监听或录制通话。
+
+```text
+请使用 java-fullstack-dev 分析我正在进行的飞书会议。重点看刚才关于 <Java 技术问题> 的讨论：对方提出了什么、哪些点尚未确认、我现在可以怎么回答？请给我一段可以直接说的话，并标明依据的发言时间；没有转写的部分不要猜。
+```
+
 **AI 方案看起来太复杂：**使用 [方案边界审查](java-change-review/references/design-gate.md)核对现有能力、必要改动与新增复杂度的证据。公开包内的 [代码审查 Skill](java-change-review/SKILL.md)可独立使用，并带只读 [Git 范围脚本](java-change-review/scripts/review_scope.py)。若目标环境另有适用的 "测试视角审查 Skill"，按其自身规则衔接。
 
 ## 内容导航
@@ -80,6 +86,7 @@ Java 概念只解释本次改动需要的部分；不要把别的项目规范套
 | 按阶段填写技术方案、开发与 CR Prompt | [prompt-playbook.md](java-fullstack-dev/references/prompt-playbook.md) |
 | 新手交付可评审的资深工程质量 | [senior-delivery.md](java-fullstack-dev/references/senior-delivery.md) |
 | 从零创建项目并按里程碑验收 | [greenfield.md](java-fullstack-dev/references/greenfield.md) |
+| 飞书语音/视频中的 Java 技术讨论与应对 | [feishu-tech-conversation.md](java-fullstack-dev/references/feishu-tech-conversation.md) |
 | 新电脑、克隆、JDK/Node/构建工具安装 | [day-one.md](java-project-onboarding/references/day-one.md) |
 | 确认项目版本后的 macOS/Windows 安装步骤 | [install-recipes.md](java-project-onboarding/references/install-recipes.md) |
 | 仓库架构、数据库与中间件盘点 | [architecture-intake.md](java-project-onboarding/references/architecture-intake.md) |
